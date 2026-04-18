@@ -1,0 +1,274 @@
+/* ─── Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;600;700&display=swap');
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --bg:#0b0f1a;
+  --surface:#111827;
+  --surface2:#1a2235;
+  --border:#1f3050;
+  --accent:#00e5ff;
+  --accent-dim:rgba(0,229,255,0.12);
+  --accent-glow:0 0 18px rgba(0,229,255,0.45);
+  --green:#00ff9d;
+  --yellow:#ffc107;
+  --red:#ff4d6d;
+  --text:#e2eaf5;
+  --muted:#5a7498;
+  --mono:'Share Tech Mono', monospace;
+  --sans:'Barlow', sans-serif;
+  --cell:82px;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────── */
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:2rem;
+}
+
+/* ─── Header ───────────────────────────────────────────────── */
+header{
+  text-align:center;
+  margin-bottom:2rem;
+}
+
+.logo-badge{
+  display:inline-block;
+  padding:0.2rem 0.7rem;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  font-family:var(--mono);
+  font-size:0.7rem;
+  margin-bottom:0.6rem;
+}
+
+h1{
+  font-family:var(--mono);
+  font-size:1.8rem;
+}
+
+h1 span{
+  color:var(--accent);
+}
+
+.subtitle{
+  font-size:0.8rem;
+  color:var(--muted);
+}
+
+/* ─── Layout ───────────────────────────────────────────────── */
+.app{
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:1.5rem;
+  width:100%;
+  max-width:900px;
+}
+
+@media(max-width:720px){
+  .app{
+    grid-template-columns:1fr;
+  }
+}
+
+/* ─── Panel ───────────────────────────────────────────────── */
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+.panel-header{
+  background:var(--surface2);
+  padding:0.6rem 1rem;
+  font-family:var(--mono);
+  font-size:0.75rem;
+  color:var(--accent);
+}
+
+.panel-body{
+  padding:1rem;
+}
+
+/* ─── Form ───────────────────────────────────────────────── */
+.field{
+  margin-bottom:1rem;
+}
+
+label{
+  font-size:0.7rem;
+  color:var(--muted);
+  display:block;
+  margin-bottom:0.3rem;
+  font-family:var(--mono);
+}
+
+input[type="text"]{
+  width:100%;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:0.5rem;
+  color:var(--text);
+}
+
+/* Toggle buttons */
+.toggle-group{
+  display:flex;
+  gap:0.4rem;
+}
+
+.toggle-group input{
+  display:none;
+}
+
+.toggle-group label{
+  flex:1;
+  text-align:center;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:0.4rem;
+  cursor:pointer;
+}
+
+.toggle-group input:checked + label{
+  background:var(--accent-dim);
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+/* ─── Buttons ─────────────────────────────────────────────── */
+#submitBtn{
+  width:100%;
+  background:var(--accent);
+  border:none;
+  border-radius:6px;
+  padding:0.7rem;
+  margin-top:0.5rem;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+#resetBtn{
+  width:100%;
+  margin-top:0.5rem;
+  background:transparent;
+  border:1px solid var(--border);
+  padding:0.5rem;
+  cursor:pointer;
+}
+
+/* ─── Status ─────────────────────────────────────────────── */
+#status{
+  margin-top:0.6rem;
+  font-family:var(--mono);
+  font-size:0.75rem;
+}
+
+/* ─── Grid ───────────────────────────────────────────────── */
+.grid-row{
+  display:grid;
+  grid-template-columns:repeat(5, var(--cell));
+  gap:5px;
+  margin-bottom:5px;
+}
+
+.cell{
+  width:var(--cell);
+  height:var(--cell);
+  border-radius:6px;
+  border:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:var(--surface2);
+  position:relative;
+}
+
+.coord{
+  position:absolute;
+  top:4px;
+  left:6px;
+  font-size:0.6rem;
+  color:var(--border);
+  font-family:var(--mono);
+}
+
+.icon{
+  font-size:1.4rem;
+}
+
+.cell-label{
+  font-size:0.6rem;
+  color:var(--muted);
+  font-family:var(--mono);
+}
+
+/* States */
+.empty{ background:var(--surface2); }
+.light{ background:rgba(0,255,157,0.1); }
+.medium{ background:rgba(255,193,7,0.1); }
+.heavy{ background:rgba(255,77,109,0.1); }
+
+.high-p{
+  box-shadow:0 0 0 2px rgba(0,229,255,0.6);
+}
+
+/* New animation */
+.new{
+  animation:pop 0.4s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(0.6);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* ─── Capacity Bar ───────────────────────────────────────── */
+.cap-bar-wrap{
+  background:var(--surface2);
+  height:6px;
+  margin-top:0.6rem;
+  border-radius:4px;
+}
+
+.cap-bar{
+  height:100%;
+  width:0%;
+  background:var(--accent);
+  border-radius:4px;
+}
+
+.cap-label{
+  font-size:0.7rem;
+  color:var(--muted);
+  margin-top:0.3rem;
+  text-align:right;
+}
+
+/* ─── Log ───────────────────────────────────────────────── */
+#log{
+  font-family:var(--mono);
+  font-size:0.7rem;
+  max-height:150px;
+  overflow-y:auto;
+}
+
+.entry{
+  padding:0.3rem 0;
+  border-bottom:1px solid var(--border);
+}
